@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>安心康复伴 · 工业盒部署与验收台</title>
+<style>
+:root{--bg:#070e1a;--panel:#0d1a2a;--line:#263c53;--ink:#f1f7ff;--muted:#a1b6cb;--cyan:#63ead5;--blue:#8cb7ff;--amber:#ffd17e;--red:#ff9995;--mono:Consolas,'SFMono-Regular',monospace;--font:'Microsoft YaHei UI','PingFang SC','Noto Sans CJK SC',sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 var(--font);background:radial-gradient(ellipse at 73% -26%,#193654 0,transparent 55%),var(--bg)}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}[hidden]{display:none!important}button:disabled{cursor:default;opacity:.55}.shell{width:min(100%,1920px);margin:auto;padding:clamp(18px,2.3vw,45px) clamp(20px,3.3vw,64px) 14px}.top,.phase,.footer,.bar,.card-top,.result,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;gap:15px;align-items:center}.mark{display:grid;place-items:center;width:50px;height:50px;border:1px solid #417e82;border-radius:14px;background:#123237;color:var(--cyan);font-size:31px;font-weight:700;line-height:1}.brand-name{font-size:20px;font-weight:800;letter-spacing:.1em}.meta{color:var(--muted);font-size:13px}.toolbar{display:flex;align-items:center;gap:10px}.badge,.status{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:5px 10px;white-space:nowrap;font-size:13px;font-weight:700;color:var(--blue);background:#142742;border:1px solid #2b4565}.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ghost,.action,.test{background:#122237;border:1px solid #34506a;border-radius:8px;padding:9px 14px;font-weight:700;white-space:nowrap}.ghost:hover,.test:hover{background:#1a344a}.action{background:var(--cyan);color:#071e21;border-color:var(--cyan)}.action:hover{background:#a5f9ed}.warn{border-color:#684641;color:var(--red);background:#30232a}.ok{color:var(--cyan);border-color:#29665e;background:#123432}.pending{color:var(--amber);border-color:#655334;background:#2c281f}.phase{margin:clamp(16px,2.5vh,34px) 0 12px;align-items:flex-end}.kicker{color:var(--cyan);font:700 13px var(--mono);letter-spacing:.15em}.phase h1{margin:4px 0 0;font-size:clamp(30px,3.3vw,62px);line-height:1.17;letter-spacing:.03em}.phase .site{padding-bottom:5px;color:var(--muted);font-size:clamp(14px,1.2vw,20px);white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.tab{display:flex;align-items:center;gap:12px;text-align:left;padding:clamp(9px,1.45vh,16px) 14px;border:1px solid var(--line);border-radius:9px;background:#0c1726;color:var(--muted);font-weight:800;font-size:clamp(14px,1.24vw,23px);white-space:nowrap}.tab:hover{border-color:#53778e}.tab[aria-selected=true]{border-color:#4da397;background:linear-gradient(105deg,#173737,#122535);color:var(--ink);box-shadow:inset 0 -2px var(--cyan)}.tab span{font:700 .8em var(--mono);color:var(--cyan)}.page{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:14px;align-items:stretch}.card{min-width:0;background:linear-gradient(145deg,#112134,#0b1726 70%);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 18px 34px #02071060}.card-top{min-height:56px;padding:10px 17px;border-bottom:1px solid var(--line)}.card-top h2{font-size:clamp(17px,1.42vw,27px);line-height:1.25;margin:0}.card-top small,.footer{color:var(--muted);font-size:13px}.pad{padding:clamp(12px,1.35vw,24px)}.stack{display:grid;align-content:start;gap:9px}.note,.check,.device-row,.result{border:1px solid var(--line);border-radius:8px;background:#0a1524;padding:9px 12px}.note strong,.check strong{display:block;font-size:clamp(14px,1.12vw,21px)}.note p,.check p{margin:3px 0 0;color:var(--muted);font-size:clamp(13px,1vw,17px)}.check{display:flex;align-items:center;gap:11px;cursor:pointer}.check input{width:17px;height:17px;flex:none;accent-color:var(--cyan)}.muted{color:var(--muted);font-size:13px}.footer{margin-top:13px;flex-wrap:wrap}.footer kbd{font:inherit;color:var(--ink);padding:1px 5px;border:1px solid var(--line);border-radius:4px}.tech{font-family:var(--mono);letter-spacing:.09em}.bar{min-height:43px;padding:7px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.graph{position:relative;isolation:isolate;min-height:clamp(275px,40vh,540px);display:grid;grid-template-columns:1fr .92fr 1fr;grid-template-rows:1fr 1fr;align-items:center;gap:7% 9%;padding:5%;background:radial-gradient(ellipse at center,#123648 0,transparent 72%),linear-gradient(90deg,#33546939 1px,transparent 1px),linear-gradient(#33546939 1px,transparent 1px),#0a1725;background-size:auto,28px 28px,28px 28px,auto}.graph canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.device{min-width:0;min-height:83px;display:grid;justify-items:center;gap:3px;padding:8px 2px;border:1px solid #366079;border-radius:10px;background:#102539;color:var(--ink)}.device:hover,.device[aria-pressed=true]{border-color:var(--cyan);background:#174044;box-shadow:0 0 23px #5ce9d623}.device b{font-size:clamp(14px,1.3vw,24px);white-space:nowrap}.device small{font:11px var(--mono);color:var(--muted)}.device[data-device=cam]{grid-area:1/1}.device[data-device=router]{grid-area:1/2/3/3}.device[data-device=pc]{grid-area:2/1}.device[data-device=edge]{grid-area:1/3}.device[data-device=power]{grid-area:2/3}.icon{width:29px;height:21px;position:relative;color:var(--cyan);border:2px solid currentColor;border-radius:4px;margin-bottom:3px}.icon:after,.icon:before{content:'';position:absolute}.icon.cam:after{width:8px;height:8px;border:2px solid currentColor;border-radius:50%;left:7px;top:4px}.icon.pc:after{width:13px;height:5px;border-bottom:2px solid currentColor;left:6px;bottom:-6px}.icon.router{height:14px;margin-top:7px}.icon.router:before{height:8px;border-left:2px solid;right:3px;top:-9px}.icon.router:after,.icon.edge:after{height:3px;width:3px;background:currentColor;border-radius:50%;left:4px;bottom:3px;box-shadow:6px 0 currentColor,12px 0 currentColor}.icon.power{border:0;text-align:center;font:bold 23px/20px var(--mono)}.icon.power:after{content:'↯';position:static}.device-detail{min-height:48px}.legend{display:flex;gap:14px;flex-wrap:wrap}.legend span{white-space:nowrap}.legend span:before{content:'';display:inline-block;width:14px;border-top:2px solid var(--cyan);margin:0 5px 4px 0}.legend span+span:before{border-top:2px dashed var(--amber)}.video{position:relative;background:#0a1524;min-height:clamp(245px,36vh,500px);display:grid;place-items:center;overflow:hidden}.video canvas{width:100%;height:100%;position:absolute;inset:0;display:block}.video-tag{position:absolute;top:12px;left:12px;background:#081520e8;font-size:12px}.video .placeholder{position:relative;z-index:1;text-align:center;padding:15px;color:var(--muted)}.placeholder strong{display:block;color:var(--ink);font-size:22px;margin-bottom:4px}.device-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.device-row code{color:var(--blue);font:14px var(--mono)}.controls{justify-content:flex-start;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line)}.controls button{font-size:14px}.result{min-height:50px}.result b{font-size:clamp(15px,1.3vw,23px)}.result small{color:var(--muted)}.params{display:grid;grid-template-columns:1fr 1fr;gap:8px}.params label{font-size:13px;color:var(--muted)}.params select{display:block;width:100%;margin-top:4px;padding:4px 8px;border:1px solid #3c566f;background:#0a1726;border-radius:5px;color:var(--ink);font-size:14px}.migration{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 8px;font-size:13px}.migration strong{grid-column:1/-1}.migration .status{padding:2px 6px;font-size:11px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(13px,1.13vw,20px)}th,td{padding:clamp(8px,1.3vh,15px) 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-weight:600;background:#0a1625}tbody tr:last-child td{border:0}td:first-child{font-weight:700}td:nth-child(3){color:var(--muted)}.notice{border-left:3px solid var(--amber);background:#28251e;color:#ffe0a2;padding:10px 12px;border-radius:4px;font-size:14px}.complete-count{color:var(--cyan);font:700 25px var(--mono);white-space:nowrap}.only-wide{display:inline}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr)}.tab{padding-inline:8px;gap:6px}.shell{padding-inline:15px}.only-wide{display:none}.card-top{padding-inline:12px}.check,.note,.device-row{padding:7px 9px}.graph{gap:7% 5%}.controls button{padding:7px 9px}}
+@media(max-width:700px){.top,.phase{align-items:flex-start}.top{flex-wrap:wrap}.phase{flex-direction:column;gap:3px}.page{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.card-top h2{font-size:18px}.toolbar{flex-wrap:wrap}.graph{min-height:277px}th,td{padding:8px 6px}.footer{margin-bottom:8px}}
+@media(min-width:950px) and (max-height:790px){.shell{padding-top:16px}.phase{margin-top:12px}.card-top{min-height:46px}.pad{padding:12px}.stack{gap:6px}.note,.check{padding-block:6px}.video{min-height:32vh}.graph{min-height:36vh}.footer{margin-top:8px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:appear .2s ease-out}@keyframes appear{from{opacity:.7;transform:translateY(3px)}}}
+
+/* Offline spatial demonstration, no external libraries or assets. */
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr)) 1.15fr}.tab:last-child{border-color:#426b9b}.tab{font-size:clamp(14px,1.13vw,21px)}
+.spatial{position:relative;min-height:clamp(330px,45vh,610px);background:radial-gradient(ellipse at 50% 48%,#153953,#081321 73%);overflow:hidden;touch-action:pan-y}
+.spatial canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}.spatial canvas:active{cursor:grabbing}
+.scene-hud{position:absolute;left:17px;top:15px;pointer-events:none;display:grid;gap:4px}.scene-hud b{font:700 13px var(--mono);letter-spacing:.12em;color:var(--cyan)}.scene-hud span{font-size:13px;color:#a9bed3}.view-tools{position:absolute;right:13px;top:13px;display:flex;gap:5px}.view-tools button{font-size:13px;padding:5px 9px;background:#0b1b2ee8;border:1px solid #365873;border-radius:5px}.view-tools button[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}
+.scene-legend{position:absolute;bottom:12px;left:15px;right:15px;display:flex;gap:14px;flex-wrap:wrap;color:#b7cede;font-size:13px;pointer-events:none}.scene-legend span:before{content:'';display:inline-block;width:8px;height:8px;background:var(--c);margin-right:6px;box-shadow:0 0 9px color-mix(in srgb,var(--c),transparent 50%)}
+.scene-legend .hint{margin-left:auto;color:#89a2b9}.spatial .placeholder{position:absolute;inset:0;display:grid;align-content:center;background:#081321d9;z-index:3;text-align:center;color:var(--muted);backdrop-filter:blur(5px)}
+.config-strip{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:10px 15px;background:#0b1929;border-top:1px solid var(--line);font-size:14px}.config-strip label{display:flex;gap:9px;align-items:center}.config-strip input{width:100px;accent-color:var(--cyan)}.config-strip output{color:var(--cyan);min-width:34px;font-family:var(--mono)}.config-strip .subtle{color:var(--muted);margin-left:auto;font-size:13px}
+.spatial-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}.spatial-summary div{padding:9px 14px;background:#0c1b2b}.spatial-summary b{display:block;color:var(--cyan);font-size:16px}.spatial-summary small{color:var(--muted);font-size:13px}.event-track{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.event-track span{padding:3px 8px;border:1px solid #2b465c;border-radius:4px}.event-track span.active{color:var(--cyan);border-color:#4b9f95;background:#123532}.event-track span.alarm{color:var(--red);border-color:#b36668;background:#361f2b}
+.progress-rail{height:3px;background:#1b3147}.progress-rail i{display:block;height:100%;background:var(--amber);width:0;transition:width .1s linear}.scene-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 15px;background:#0c192a;border-bottom:1px solid var(--line)}.scene-tabs button{padding:7px 14px;border-radius:6px;border:1px solid #35506b;background:#102239;font-size:14px}.scene-tabs button[aria-pressed=true]{color:var(--cyan);background:#163b3d;border-color:#5eb4aa}
+.application .spatial{min-height:clamp(300px,35vh,500px)}.application .card-top h2{font-size:clamp(18px,1.4vw,26px)}.scenario-detail{border-left:2px solid var(--cyan);padding-left:12px}.scenario-detail h3{font-size:23px;margin:0 0 6px}.scenario-detail p{font-size:15px;color:var(--muted);margin:0}.scenario-points{display:grid;gap:7px;margin-top:8px}.scenario-points div{font-size:14px;display:grid;grid-template-columns:65px 1fr;gap:9px}.scenario-points b{color:var(--cyan)}.scenario-points span{color:#bacddd}
+.flow-list{display:grid;gap:6px}.flow-step{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:9px 11px;border:1px solid #2a435b;border-radius:7px;background:#0b1929}.flow-step em{font:700 14px var(--mono);color:#7894b0;font-style:normal}.flow-step strong{font-size:15px}.flow-step small{display:block;color:var(--muted);font-size:13px}.flow-step[aria-pressed=true]{border-color:var(--cyan);background:#143236}.flow-step[aria-pressed=true] em{color:var(--cyan)}.flow-controls{display:flex;gap:8px}.flow-controls button{font-size:14px}.flow-caption{padding:10px 15px;min-height:62px;background:#10283a;border-top:1px solid #33536c;font-size:14px;color:#c5deed}.flow-caption b{color:var(--cyan)}.scene-note{font-size:13px;color:var(--muted)}
+@media(max-width:1100px){.scene-legend .hint{display:none}.tab{padding:10px 8px;gap:6px}.config-strip{gap:8px}.spatial{min-height:370px}.page{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)}}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,1fr)}.tab:last-child{grid-column:1/-1}.page{grid-template-columns:1fr}.spatial{min-height:360px}.scene-hud span{max-width:175px}.spatial-summary div{padding:8px}.spatial-summary b{font-size:14px}.view-tools{top:12px;right:9px}.view-tools button{padding:4px 6px}.phase h1{font-size:32px}.config-strip .subtle{margin-left:0}}
+@media(min-width:950px) and (max-height:790px){.spatial{min-height:37vh}.application .spatial{min-height:34vh}.scene-tabs{padding:8px 12px}.flow-step{padding:6px 9px}.scenario-detail h3{font-size:20px}.scenario-points{gap:4px}.application .stack{gap:8px}}
+</style>
+<style>
+/* Native radio navigation also works when JavaScript cannot start. */
+.native-step{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.tabs .tab{cursor:pointer;user-select:none}
+.shell>.page{display:none!important}
+#demo-step1:checked~#page1,#demo-step2:checked~#page2,#demo-step3:checked~#page3,#demo-step4:checked~#page4,#demo-step5:checked~#page5{display:grid!important}
+#demo-step1:checked~.tabs #tab1,#demo-step2:checked~.tabs #tab2,#demo-step3:checked~.tabs #tab3,#demo-step4:checked~.tabs #tab4,#demo-step5:checked~.tabs #tab5{border-color:#4da397;background:linear-gradient(105deg,#173737,#122535);color:#f1f7ff;box-shadow:inset 0 -2px #63ead5}
+.tabs .tab[aria-selected=true]{border-color:var(--line);background:#0c1726;color:var(--muted);box-shadow:none}
+</style>
+</head>
+<body>
+<div id="compatibility-message" role="status" style="padding:12px 20px;background:#30291c;color:#ffe0a2;font:16px/1.6 'Microsoft YaHei',sans-serif">正在加载交互。如果按钮一直无响应，请使用 Edge 或 Chrome 直接打开此 HTML 文件，避免使用文档预览或 IE 兼容模式。</div>
+<noscript><div style="padding:16px;background:#30291c;color:#ffe0a2">当前打开方式没有执行 JavaScript，交互按钮无法工作。请换用允许运行 JavaScript 的 Edge 或 Chrome 打开此文件。</div></noscript>
+<script>
+// ES5 bootstrap remains readable even if an old browser cannot parse the main script.
+(function () {
+  var notice = document.getElementById('compatibility-message');
+  window.rehabMainReady = false;
+  window.rehabBootStage = 'S0 等待独立脚本';
+  window.rehabBootFailure = function (error) {
+    notice.hidden = false;
+    notice.style.display = 'block';
+    notice.textContent = 'R5 启动诊断 · ' + window.rehabBootStage + ' · ' + String(error && (error.stack || error.message) || error) + ' · 浏览器：' + navigator.userAgent;
+  };
+  window.addEventListener('error', function (event) {
+    notice.hidden = false;
+    notice.style.display = 'block';
+    notice.textContent = '离线文件包 R5 · 脚本错误：' + (event.message || '未知错误') + '，位置 ' + (event.lineno || '?') + ':' + (event.colno || '?') + '。顶部标签仍可切页。请将本提示发给维护人员。浏览器：' + navigator.userAgent;
+  });
+  window.addEventListener('error', function(event) {
+    if (event.target && event.target.id === 'rehab-main') {
+      window.rehabBootFailure('主脚本文件未能加载。请先解压整个文件夹，确认 rehab-main.js 与网页在同一文件夹。');
+    }
+  }, true);
+  setTimeout(function () {
+    if (!window.rehabMainReady && notice.textContent.indexOf('脚本错误') < 0 && notice.textContent.indexOf('启动诊断') < 0) {
+      var mainScript = document.getElementById('rehab-main');
+      notice.textContent = 'R5 启动诊断 · ' + window.rehabBootStage + ' · 主脚本字符数：' + (mainScript ? '独立文件 rehab-main.js' : '未找到脚本标签') + ' · 请反馈完整提示。浏览器：' + navigator.userAgent;
+      notice.hidden = false;
+      notice.style.display = 'block';
+    }
+  }, 2000);
+  if (!Object.fromEntries) Object.fromEntries = function (entries) {
+    var result = {};
+    for (var i = 0; i < entries.length; i++) result[entries[i][0]] = entries[i][1];
+    return result;
+  };
+  if (!Object.values) Object.values = function (object) {
+    return Object.keys(object).map(function (key) { return object[key]; });
+  };
+  if (typeof NodeList !== 'undefined' && !NodeList.prototype.forEach) NodeList.prototype.forEach = Array.prototype.forEach;
+}());
+</script>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">⌁</div><div><div class="brand-name">安心康复伴</div><div class="meta">边缘 AI 康复训练辅助与安全监护</div></div></div>
+    <div class="toolbar"><span class="badge">离线文件包 R5 · 示例画面与数据</span><button class="ghost" id="reset" type="button">重置</button><button class="ghost" id="fullscreen" type="button">全屏</button></div>
+  </header>
+  <div class="phase"><div><div class="kicker">阶段 04 / 实际落地配置</div><h1>工业盒部署与验收台</h1></div><div class="site">社区康复室 · 单机位示例</div></div>
+  <input class="native-step" type="radio" name="demo-step" id="demo-step1" checked aria-hidden="true" tabindex="-1">
+  <input class="native-step" type="radio" name="demo-step" id="demo-step2" aria-hidden="true" tabindex="-1">
+  <input class="native-step" type="radio" name="demo-step" id="demo-step3" aria-hidden="true" tabindex="-1">
+  <input class="native-step" type="radio" name="demo-step" id="demo-step4" aria-hidden="true" tabindex="-1">
+  <input class="native-step" type="radio" name="demo-step" id="demo-step5" aria-hidden="true" tabindex="-1">
+  <div class="tabs" role="tablist" aria-label="部署演示步骤">
+    <label for="demo-step1" class="tab" role="tab" id="tab1" aria-controls="page1" aria-selected="true"><span>01</span> 硬件连接</label>
+    <label for="demo-step2" class="tab" role="tab" id="tab2" aria-controls="page2" aria-selected="false" tabindex="-1"><span>02</span> 网络与视频</label>
+    <label for="demo-step3" class="tab" role="tab" id="tab3" aria-controls="page3" aria-selected="false" tabindex="-1"><span>03</span> 预警与迁移</label>
+    <label for="demo-step4" class="tab" role="tab" id="tab4" aria-controls="page4" aria-selected="false" tabindex="-1"><span>04</span> 交付与维护</label>
+    <label for="demo-step5" class="tab" role="tab" id="tab5" aria-controls="page5" aria-selected="false" tabindex="-1"><span>05</span> 落地场景</label>
+  </div>
+  <section class="page" id="page1" role="tabpanel" aria-labelledby="tab1">
+    <article class="card"><div class="card-top"><h2>设备连接拓扑</h2><small class="tech only-wide">LOCAL NETWORK</small></div>
+      <div class="graph" id="graph"><canvas id="wires" aria-hidden="true"></canvas>
+        <button class="device" data-device="cam" aria-pressed="false"><span class="icon cam" aria-hidden="true"></span><b>网络摄像头</b><small>VIDEO INPUT</small></button>
+        <button class="device" data-device="router" aria-pressed="false"><span class="icon router" aria-hidden="true"></span><b>路由器</b><small>LAN SWITCH</small></button>
+        <button class="device" data-device="pc" aria-pressed="false"><span class="icon pc" aria-hidden="true"></span><b>管理电脑</b><small>MANAGEMENT</small></button>
+        <button class="device" data-device="edge" aria-pressed="true"><span class="icon edge" aria-hidden="true"></span><b>工业盒</b><small>EDGE AI</small></button>
+        <button class="device" data-device="power" aria-pressed="false"><span class="icon power" aria-hidden="true"></span><b>配套电源</b><small>POWER</small></button>
+      </div><div class="bar"><div class="legend"><span>局域网数据线</span><span>工业盒供电线</span></div><span class="only-wide">点击设备查看接线要点</span></div>
+    </article>
+    <aside class="card"><div class="card-top"><h2>接线安全复核</h2><span id="hardware-state" class="status pending" aria-live="polite">待复核</span></div><div class="pad stack">
+      <div class="note device-detail" aria-live="polite"><strong id="device-title">工业盒 · 本地分析</strong><p id="device-desc">网线接入路由器 LAN 口，复核接口后再上电。</p></div>
+      <label class="check"><input type="checkbox" data-check="lan"><span><strong>网络接线</strong><span class="muted">摄像头、工业盒与电脑接入部署网络</span></span></label>
+      <label class="check"><input type="checkbox" data-check="power"><span><strong>供电匹配</strong><span class="muted">核对适配器电压、电流能力和接口极性</span></span></label>
+      <label class="check"><input type="checkbox" data-check="safety"><span><strong>安装与走线</strong><span class="muted">设备固定、散热通畅，线缆避开通道</span></span></label>
+      <button class="action" id="check-all" type="button">标记接线复核完成</button>
+    </div></aside>
+  </section>
+  <section class="page" id="page2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <article class="card"><div class="card-top"><h2>摄像头取景 · 空间沙盘</h2><span id="video-state" class="status pending" aria-live="polite">待接入</span></div>
+      <div class="spatial"><canvas id="preview" role="img" aria-label="社区康复室取景示意，标出训练区、日常通道与避拍范围" hidden></canvas><div class="scene-hud"><b>SPATIAL PLANNING</b><span>社区康复室 · 空间配置示意</span></div><div class="view-tools" aria-label="沙盘视角"><button data-view="preview" data-angle="iso" aria-pressed="true">立体</button><button data-view="preview" data-angle="top" aria-pressed="false">俯视</button><button data-view="preview" data-angle="reset">复位</button></div><div class="scene-legend"><span style="--c:#63ead5">训练区</span><span style="--c:#8cb7ff">日常通道</span><span style="--c:#c5a1fa">避拍范围</span><span class="hint">拖动旋转 · 滚轮缩放</span></div><div class="placeholder" id="preview-empty"><strong>等待接入视频</strong>点击右侧「检查并接入视频」查看示例画面</div></div>
+      <div class="config-strip"><label>机位方向<input id="camera-angle" type="range" min="-25" max="25" value="0" aria-label="机位方向"><output id="camera-value">0°</output></label><label><input type="checkbox" id="coverage" checked>显示覆盖锥</label><span class="subtle">调整后重新确认取景</span></div>
+      <div class="spatial-summary"><div><b>完整关节可见</b><small>训练区 · 取景复核</small></div><div><b>日常通道独立</b><small>走线与活动路线分开</small></div><div><b>隐私范围标记</b><small>示意避拍区 · 现场调整</small></div></div>
+      <div class="bar"><span>CAM-01 · 社区康复室</span><span>训练区覆盖 / 通道与避拍范围</span></div>
+    </article>
+    <aside class="card"><div class="card-top"><h2>局域网设备</h2><span id="network-state" class="status pending" aria-live="polite">待检查</span></div><div class="pad stack">
+      <div class="device-row"><b>管理电脑</b><code>192.0.2.20</code></div><div class="device-row"><b>工业盒</b><code>192.0.2.30</code></div><div class="device-row"><b>摄像头</b><code>192.0.2.40</code></div>
+      <div class="muted">示例掩码 <code>255.255.255.0</code> · 现场按网络规划填写</div>
+      <button class="action" type="button" id="connect">检查并接入视频</button>
+      <label class="check"><input type="checkbox" id="verify-video" disabled><span><strong>确认画面与取景</strong><span class="muted">核对连续性、方向、训练区覆盖与隐私范围</span></span></label>
+    </div></aside>
+  </section>
+  <section class="page" id="page3" role="tabpanel" aria-labelledby="tab3" hidden>
+    <article class="card"><div class="card-top"><h2>离框预警测试 · 空间推演</h2><span id="zone-state" class="status pending" aria-live="polite">区域待保存</span></div>
+      <div class="spatial"><canvas id="simulation" role="img" aria-label="可旋转三维训练区和离框预警模拟画面"></canvas><div class="scene-hud"><b>ZONE MONITORING</b><span id="spatial-event">CAM-01 · 场景模拟</span></div><div class="view-tools" aria-label="沙盘视角"><button data-view="simulation" data-angle="iso" aria-pressed="true">立体</button><button data-view="simulation" data-angle="top" aria-pressed="false">俯视</button><button data-view="simulation" data-angle="reset">复位</button></div><div class="scene-legend"><span style="--c:#63ead5">训练区</span><span style="--c:#8cb7ff">日常通道</span><span style="--c:#c5a1fa">避拍范围</span><span class="hint">拖动旋转 · 滚轮缩放</span></div></div><div class="progress-rail"><i id="alarm-progress"></i></div><div class="event-track" aria-label="离框预警流程"><span id="event-zone">区域配置</span> / <span id="event-person">人员跟踪</span> / <span id="event-time">持续判定</span> / <span id="event-alert">屏幕提示</span></div>
+      <div class="controls"><button class="action" id="save-zone">保存训练区</button><button class="test" id="inside" disabled>测试区内活动</button><button class="test warn" id="outside" disabled>模拟人员离框</button></div>
+    </article>
+    <aside class="card"><div class="card-top"><h2>测试观察</h2><small>模拟提示 · 屏幕显示</small></div><div class="pad stack">
+      <div class="result" id="test-result" aria-live="polite"><div><b id="test-message">等待测试</b><br><small id="test-detail">保存训练区后，依次测试两种情景。</small></div></div>
+      <div class="params"><label>灵敏度<select id="sensitivity"><option>低</option><option selected>中</option><option>高</option></select></label><label>离框持续时间<select id="delay"><option value="1">1 秒</option><option value="2" selected>2 秒</option><option value="3">3 秒</option></select></label></div>
+      <div class="note"><div class="migration"><strong>自主算法迁移检查</strong><span>视频输入、运行环境与模型</span><span class="status pending">待实机验证</span><span>关键点、动作计数与异常处理</span><span class="status pending">待实机验证</span><span>长时运行与报告保存</span><span class="status pending">待实机验证</span></div></div>
+      <div class="muted">参数为演示值。更改后需重新保存并测试。</div>
+    </div></aside>
+  </section>
+  <section class="page" id="page4" role="tabpanel" aria-labelledby="tab4" hidden>
+    <article class="card"><div class="card-top"><h2>部署验收记录</h2><span class="complete-count" id="record-count" aria-label="模拟验收完成项数">0 / 5</span></div><div class="table-wrap">
+      <table aria-label="示例验收检查清单"><thead><tr><th scope="col">检查项</th><th scope="col">状态</th><th scope="col">负责角色</th></tr></thead><tbody>
+        <tr><td>接线、供电与安装</td><td><span class="status pending" id="row-hardware">待复核</span></td><td>部署人员</td></tr>
+        <tr><td>网络与画面覆盖</td><td><span class="status pending" id="row-video">待复核</span></td><td>部署 / 指导人员</td></tr>
+        <tr><td>区内活动 · 无告警</td><td><span class="status pending" id="row-inside">待测试</span></td><td>算法人员</td></tr>
+        <tr><td>离框事件 · 提示触发</td><td><span class="status pending" id="row-outside">待测试</span></td><td>算法人员</td></tr>
+        <tr><td>工业盒实机迁移与稳定性</td><td><span class="status pending">待实机验证</span></td><td>算法 / 交付负责人</td></tr>
+      </tbody></table>
+    </div><div class="bar"><span>社区康复室 · CAM-01</span><span id="record-version">预警配置 · 待保存</span></div></article>
+    <aside class="card"><div class="card-top"><h2>维护与交接</h2><span class="status">交接清单</span></div><div class="pad stack">
+      <div class="note"><strong>日常巡检</strong><p>检查镜头、接线与散热，变更配置后及时备份。</p></div>
+      <div class="note"><strong>移机后复核</strong><p>摄像头位置或场地变化时，重新确认取景和预警区域，再测正常与离框场景。</p></div>
+      <div class="note"><strong>记录与维护</strong><p>登记设备位置、配置版本、检查日期及联系人，按实际清单核算更换与维护成本。</p></div>
+      <div class="notice">实机迁移、长时运行及报告保存，需完成测试后再确认交付。</div>
+    </div></aside>
+  </section>
+
+  <section class="page application" id="page5" role="tabpanel" aria-labelledby="tab5" hidden>
+    <article class="card"><div class="card-top"><h2>边缘 AI 落地场景沙盘</h2><span class="status">方案演示</span></div>
+      <div class="scene-tabs" aria-label="选择应用场景"><button data-scenario="community" aria-pressed="true">社区康复室</button><button data-scenario="home" aria-pressed="false">居家训练</button><button data-scenario="care" aria-pressed="false">机构照护</button></div>
+      <div class="spatial"><canvas id="application-scene" role="img" aria-label="边缘AI场景沙盘，展示采集、本地分析、提示与人工复核"></canvas><div class="scene-hud"><b>EDGE INTELLIGENCE</b><span id="scenario-hud">社区康复室 · 单机位部署构想</span></div><div class="view-tools" aria-label="沙盘视角"><button data-view="application-scene" data-angle="iso" aria-pressed="true">立体</button><button data-view="application-scene" data-angle="top" aria-pressed="false">俯视</button><button data-view="application-scene" data-angle="reset">复位</button></div><div class="scene-legend"><span style="--c:#63ead5">训练区</span><span style="--c:#8cb7ff">日常通道</span><span style="--c:#c5a1fa">避拍范围</span><span class="hint">拖动旋转 · 滚轮缩放</span></div></div>
+      <div class="flow-caption" id="flow-caption" aria-live="polite"></div>
+      <div class="spatial-summary"><div><b>视频就地分析</b><small>采集与推理部署在现场</small></div><div><b>记录按需查看</b><small>动作结果与事件摘要</small></div><div><b>人员确认处置</b><small>提示衔接人工响应</small></div></div>
+      <div class="bar"><span>可切换场景、点选链路步骤</span><span>场景及数据流均为示意</span></div>
+    </article>
+    <aside class="card"><div class="card-top"><h2>从现场采集到服务响应</h2><small>LOCAL FIRST</small></div><div class="pad stack">
+      <div class="scenario-detail"><h3 id="scenario-title">社区康复室</h3><p id="scenario-desc"></p><div class="scenario-points" id="scenario-points"></div></div>
+      <div class="flow-list" aria-label="本地处理链路">
+        <button class="flow-step" data-flow="0" aria-pressed="true"><em>01</em><span><strong>摄像头采集</strong><small>训练区域取景与关节可见性</small></span></button>
+        <button class="flow-step" data-flow="1" aria-pressed="false"><em>02</em><span><strong>工业盒本地分析</strong><small>姿态关键点、动作与区域规则</small></span></button>
+        <button class="flow-step" data-flow="2" aria-pressed="false"><em>03</em><span><strong>反馈与记录</strong><small>屏幕提示、动作记录与事件摘要</small></span></button>
+        <button class="flow-step" data-flow="3" aria-pressed="false"><em>04</em><span><strong>人工复核与响应</strong><small>指导人员确认情况并补充记录</small></span></button>
+      </div>
+      <div class="flow-controls"><button class="action" id="play-flow">播放处理链路</button><button class="ghost" id="next-flow">下一环节</button></div>
+      <div class="scene-note">部署构想：工业盒上的自主算法适配、稳定性与报告保存，仍按实机迁移清单逐项验证。</div>
+    </div></aside>
+  </section>
+  <footer class="footer"><span>演示操作　<kbd>1</kbd>–<kbd>5</kbd> 切换步骤与场景　<kbd>F</kbd> 全屏</span><span id="footer-message" aria-live="polite">场景画面为示意图，操作结果仅用于功能演示</span></footer>
+</main>
+<script id="rehab-main" src="rehab-main.js" charset="utf-8"></script>
+</body>
+</html>

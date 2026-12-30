@@ -1,0 +1,22 @@
+{
+  "target_repetitions": 5,
+  "seated_enter_knee_deg": 130.0,
+  "seated_exit_knee_deg": 140.0,
+  "standing_exit_knee_deg": 150.0,
+  "standing_enter_knee_deg": 160.0,
+  "seated_enter_progress": 0.2,
+  "seated_exit_progress": 0.3,
+  "descent_start_progress": 0.65,
+  "standing_exit_progress": 0.75,
+  "standing_enter_progress": 0.85,
+  "standing_enter_trunk_deg": 25.0,
+  "standing_exit_trunk_deg": 35.0,
+  "seated_enter_trunk_deg": 35.0,
+  "seated_exit_trunk_deg": 45.0,
+  "ready_seconds": 0.5,
+  "standing_seconds": 0.6,
+  "return_seconds": 0.5,
+  "attempt_timeout_seconds": 20.0,
+  "max_frame_gap_seconds": 0.75,
+  "max_horizontal_drift_scales": 0.25
+}

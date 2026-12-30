@@ -1,0 +1,6 @@
+# Direct dependencies matching the locally verified Windows Python 3.12 environment.
+# Do not install another OpenCV distribution alongside opencv-contrib-python.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
+Pillow==11.1.0

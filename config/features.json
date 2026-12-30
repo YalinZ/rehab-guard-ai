@@ -1,0 +1,11 @@
+{
+  "visibility_threshold": 0.5,
+  "smoothing_tau_seconds": 0.12,
+  "calibration_seconds": 3.0,
+  "calibration_min_samples": 15,
+  "calibration_timeout_seconds": 30.0,
+  "max_frame_gap_seconds": 0.75,
+  "recovery_seconds": 0.5,
+  "baseline_loss_seconds": 2.0,
+  "max_jump_body_scales": 0.5
+}

@@ -1,0 +1,15 @@
+{
+  "side": "right",
+  "target_repetitions": 5,
+  "start_enter_deg": 160.0,
+  "start_exit_deg": 150.0,
+  "movement_start_deg": 140.0,
+  "flex_enter_deg": 80.0,
+  "flex_exit_deg": 90.0,
+  "ready_seconds": 0.4,
+  "hold_seconds": 0.8,
+  "return_seconds": 0.3,
+  "attempt_timeout_seconds": 12.0,
+  "max_frame_gap_seconds": 0.25,
+  "stability_range_deg": 15.0
+}
